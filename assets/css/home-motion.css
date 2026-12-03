@@ -1,0 +1,572 @@
+/* ==========================================================================
+   TCP Home Page — Motion Layer
+   Loaded only by index.html (body.home-page). Builds on the base animation
+   system in style.css; everything collapses gracefully under
+   prefers-reduced-motion (see bottom of file + style.css global rule).
+   ========================================================================== */
+
+@property --tcp-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* --------------------------------------------------------------------------
+   1. Scroll progress bar
+   -------------------------------------------------------------------------- */
+.tcp-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--aurora-gradient);
+  box-shadow: 0 0 12px var(--aurora-glow);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1100;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero — load-in choreography
+   -------------------------------------------------------------------------- */
+.home-page .hero-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: tcp-fade-in 2s 0.4s ease forwards;
+}
+
+.home-page .hero-aurora-bg {
+  will-change: transform;
+}
+
+.home-page .hero-intro > * {
+  animation: tcp-intro-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.home-page .hero-intro > :nth-child(1) { animation-delay: 0.1s; }
+.home-page .hero-intro > :nth-child(3) { animation-delay: 0.6s; }
+.home-page .hero-intro > :nth-child(4) { animation-delay: 0.72s; }
+.home-page .hero-intro > :nth-child(5) { animation-delay: 0.85s; }
+.home-page .hero-intro > :nth-child(6) { animation-delay: 1s; }
+.home-page .hero-intro > .hero-title { animation: none; }
+
+/* Masked line-by-line headline */
+.home-page .hero-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.home-page .hero-title .line-inner {
+  display: inline-block;
+  animation: tcp-line-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.home-page .hero-title .line:nth-child(1) .line-inner { animation-delay: 0.25s; }
+.home-page .hero-title .line:nth-child(2) .line-inner { animation-delay: 0.4s; }
+
+/* Hero stats divider draws itself in */
+.home-page .hero-stats {
+  position: relative;
+  border-top-color: transparent;
+}
+.home-page .hero-stats::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--aurora-green), rgba(0, 201, 255, 0.5), var(--ice-border) 70%);
+  transform-origin: 0 50%;
+  animation: tcp-line-draw 1.4s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Media column */
+.home-page .hero-media-intro {
+  animation: tcp-intro-media 1.3s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.home-page .hero-image-card img {
+  animation: tcp-kenburns 22s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+.home-page .hero-image-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: tcp-sheen 7s 2s ease-in-out infinite;
+}
+.home-page .hero-floating-badge.animate-float {
+  animation:
+    tcp-pop-in 0.8s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    float-gentle 6s 2s ease-in-out infinite;
+}
+.home-page .hero-floating-badge .icon-box {
+  animation: tcp-glow-pulse 2.8s 2s ease-in-out infinite;
+}
+
+/* Living gradient headline text */
+.home-page .gradient-text {
+  background: linear-gradient(90deg, #00f59b 0%, #00c9ff 35%, #7cffcb 65%, #00f59b 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: tcp-gradient-pan 7s ease-in-out infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   3. Section headers — staggered reveal + drawn underline + tag sheen
+   -------------------------------------------------------------------------- */
+.home-page .section-header.reveal > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-page .section-header.revealed > * {
+  opacity: 1;
+  transform: none;
+}
+.home-page .section-header.revealed > :nth-child(2) { transition-delay: 0.12s; }
+.home-page .section-header.revealed > :nth-child(3) { transition-delay: 0.24s; }
+
+.home-page .section-header .section-title::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--aurora-green), #00c9ff, var(--aurora-green));
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transition: transform 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: tcp-gradient-pan 3s linear infinite alternate;
+}
+.home-page .section-header.revealed .section-title::after {
+  transform: scaleX(1);
+}
+
+.home-page .section-tag {
+  position: relative;
+  overflow: hidden;
+}
+.home-page .section-tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: tcp-sheen 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.home-page .section-tag i {
+  animation: tcp-icon-breathe 3s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. Scroll reveal refinements
+   While revealing: slow, eased entrance. Once done (.reveal-done, set by JS):
+   snappy hover transitions with no leftover stagger delay.
+   -------------------------------------------------------------------------- */
+.home-page .reveal:not(.reveal-done) {
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1),
+    filter 0.9s ease;
+}
+.home-page .reveal.reveal-done {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+  transition-delay: 0s !important;
+  will-change: auto;
+}
+
+/* Varied entrance styles per section */
+.home-page .domain-card.reveal:not(.revealed) {
+  transform: perspective(800px) rotateX(-18deg) translateY(36px);
+}
+.home-page .domain-card.reveal.revealed:not(.reveal-done) {
+  transform: perspective(800px) rotateX(0deg) translateY(0);
+}
+
+.home-page .career-path-card.reveal:not(.revealed) {
+  transform: translateX(-28px);
+  filter: blur(4px);
+}
+
+.home-page .audience-pill.reveal:not(.revealed) {
+  transform: scale(0.82) translateY(16px);
+}
+
+.home-page .course-card.reveal:not(.revealed) {
+  transform: translateY(48px) scale(0.96);
+}
+
+.home-page .testimonial-card.reveal:not(.revealed) {
+  transform: translateY(40px) rotate(-1.5deg);
+}
+
+.home-page .contact-info-card.reveal:not(.revealed) {
+  transform: translateX(-24px);
+}
+
+/* Gallery: curtain wipe with image settling in */
+.home-page .gallery-item.reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0 round var(--radius-md));
+}
+.home-page .gallery-item.reveal.revealed {
+  clip-path: inset(0 0 0 0 round var(--radius-md));
+}
+.home-page .gallery-item img {
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-page .gallery-item.reveal:not(.revealed) img {
+  transform: scale(1.3);
+}
+.home-page .gallery-item:hover img {
+  transform: scale(1.08);
+}
+.home-page .gallery-overlay h4,
+.home-page .gallery-overlay p {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+.home-page .gallery-item:not(.revealed) .gallery-overlay h4,
+.home-page .gallery-item:not(.revealed) .gallery-overlay p {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.home-page .gallery-item.revealed .gallery-overlay h4 { transition-delay: 0.55s; }
+.home-page .gallery-item.revealed .gallery-overlay p { transition-delay: 0.65s; }
+.home-page .gallery-item.reveal-done .gallery-overlay h4,
+.home-page .gallery-item.reveal-done .gallery-overlay p { transition-delay: 0s; }
+.home-page .gallery-item:hover .gallery-overlay h4 {
+  transform: translateY(-4px);
+  color: var(--aurora-green);
+}
+
+/* Founder avatar entrance */
+.home-page .profile-grid.reveal:not(.revealed) {
+  transform: translateY(40px) scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   5. Hover micro-interactions (restored lifts + new details)
+   -------------------------------------------------------------------------- */
+.home-page .feature-box.reveal-done:hover { transform: translateY(-6px); }
+.home-page .domain-card.reveal-done:hover { transform: translateY(-5px); }
+.home-page .career-path-card.reveal-done:hover { transform: translateY(-4px); }
+.home-page .audience-pill.reveal-done:hover { transform: translateY(-3px) scale(1.02); }
+.home-page .testimonial-card.reveal-done:hover { transform: translateY(-6px); }
+.home-page .contact-info-card.reveal-done:hover { transform: translateX(6px); }
+
+/* Feature box: top accent line + bouncing icon */
+.home-page .feature-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--aurora-gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-page .feature-box:hover::after { transform: scaleX(1); }
+.home-page .feature-box:hover .feature-icon-wrapper i {
+  animation: tcp-icon-bounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.home-page .feature-box:hover .feature-icon-wrapper {
+  box-shadow: 0 0 24px var(--aurora-glow);
+}
+
+/* Domain card: growing side bar + index nudge */
+.home-page .domain-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--aurora-green), #00c9ff);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-page .domain-card:hover::after { transform: scaleY(1); }
+.home-page .domain-index {
+  transition: letter-spacing 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-page .domain-card:hover .domain-index {
+  letter-spacing: 3px;
+  transform: translateX(4px);
+}
+
+/* Career icon */
+.home-page .career-icon-box {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.home-page .career-path-card:hover .career-icon-box {
+  transform: rotate(-10deg) scale(1.12);
+  background: #0284c7;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.45);
+}
+
+/* Audience pill icon spin */
+.home-page .audience-pill i {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.home-page .audience-pill:hover i { transform: rotate(-12deg) scale(1.25); }
+
+/* Testimonials: oversized quote glyph + avatar ring */
+.home-page .testimonial-card::after {
+  content: '\201C';
+  position: absolute;
+  top: -18px;
+  right: 18px;
+  font-family: Georgia, serif;
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(0, 245, 155, 0.08);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+  pointer-events: none;
+}
+.home-page .testimonial-card:hover::after {
+  transform: translateY(8px) rotate(-6deg);
+  color: rgba(0, 245, 155, 0.16);
+}
+.home-page .testimonial-card:hover .testi-avatar {
+  animation: tcp-ring-pulse 1.4s ease-out infinite;
+}
+
+/* Contact icons */
+.home-page .contact-info-card:hover .icon i {
+  animation: tcp-wiggle 0.6s ease;
+}
+
+/* --------------------------------------------------------------------------
+   6. Featured course — rotating aurora border
+   -------------------------------------------------------------------------- */
+.home-page .course-card.featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--tcp-angle), transparent 0% 55%, var(--aurora-green) 75%, #00c9ff 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: tcp-spin-angle 5s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   7. Founder — orbiting rings
+   -------------------------------------------------------------------------- */
+.home-page .founder-avatar-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 24px auto;
+}
+.home-page .founder-avatar-wrap::before,
+.home-page .founder-avatar-wrap::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.home-page .founder-avatar-wrap::before {
+  inset: -12px;
+  border: 1.5px dashed rgba(0, 245, 155, 0.45);
+  animation: tcp-spin 30s linear infinite;
+}
+.home-page .founder-avatar-wrap::after {
+  inset: -22px;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(0, 201, 255, 0.8) 85%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: tcp-spin 6s linear infinite reverse;
+}
+
+/* --------------------------------------------------------------------------
+   8. CTA banner — slow rotating aurora
+   -------------------------------------------------------------------------- */
+.home-page .cta-banner::after {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(0, 245, 155, 0.16) 12%, transparent 28%, rgba(2, 132, 199, 0.18) 50%, transparent 66%, rgba(245, 130, 32, 0.08) 80%, transparent 100%);
+  filter: blur(40px);
+  animation: tcp-spin 22s linear infinite;
+  pointer-events: none;
+}
+.home-page .cta-title {
+  background: linear-gradient(90deg, #fff 0%, #fff 40%, var(--aurora-green) 50%, #fff 60%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tcp-gradient-pan 6s ease-in-out infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   9. Buttons — click ripple (magnetic offset is applied by JS)
+   -------------------------------------------------------------------------- */
+.home-page .btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tcp-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: tcp-ripple 0.65s ease-out forwards;
+  pointer-events: none;
+  z-index: -1;
+}
+.home-page .btn-magnetic {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* Floating WhatsApp heartbeat */
+.home-page .float-btn.whatsapp {
+  animation: tcp-wa-pulse 2.6s ease-out infinite;
+}
+
+/* Course card tilt — JS sets inline transform; keep it smooth */
+.home-page .tilt-active {
+  transition: transform 0.15s ease-out, box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes tcp-fade-in { to { opacity: 1; } }
+
+@keyframes tcp-intro-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tcp-line-up {
+  from { transform: translateY(110%) rotate(3deg); }
+  to { transform: translateY(0) rotate(0); }
+}
+
+@keyframes tcp-line-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes tcp-intro-media {
+  from { opacity: 0; transform: translateX(48px) scale(0.94); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes tcp-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+
+@keyframes tcp-sheen {
+  0%, 65% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes tcp-pop-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.7); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tcp-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 245, 155, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 245, 155, 0); }
+}
+
+@keyframes tcp-gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes tcp-icon-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes tcp-icon-bounce {
+  0% { transform: scale(1) rotate(0); }
+  40% { transform: scale(1.25) rotate(-10deg); }
+  70% { transform: scale(0.95) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes tcp-ring-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 245, 155, 0.5); }
+  100% { box-shadow: 0 0 0 12px rgba(0, 245, 155, 0); }
+}
+
+@keyframes tcp-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg) scale(1.1); }
+  50% { transform: rotate(10deg) scale(1.1); }
+  75% { transform: rotate(-6deg); }
+}
+
+@keyframes tcp-spin-angle { to { --tcp-angle: 360deg; } }
+
+@keyframes tcp-spin { to { transform: rotate(360deg); } }
+
+@keyframes tcp-ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes tcp-wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 8px 24px rgba(0, 0, 0, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 8px 24px rgba(0, 0, 0, 0.45); }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: show everything in its final state, no loops.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-intro > *,
+  .home-page .hero-title .line-inner,
+  .home-page .hero-media-intro,
+  .home-page .hero-floating-badge.animate-float,
+  .home-page .hero-network {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .home-page .section-header.reveal > * { opacity: 1 !important; transform: none !important; }
+  .home-page .gallery-item.reveal { clip-path: none !important; }
+  .home-page .gallery-item .gallery-overlay h4,
+  .home-page .gallery-item .gallery-overlay p { opacity: 1 !important; transform: none !important; }
+  .home-page .career-path-card.reveal { filter: none !important; }
+  .home-page .section-header .section-title::after { transform: scaleX(1); }
+  .home-page .hero-stats::before { transform: none; }
+  .tcp-scroll-progress { display: none; }
+}

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="apply-page">
 
   <!-- Top Bar -->
   <aside class="top-bar" aria-label="Top Bar">
@@ -39,15 +39,14 @@
         </div>
       </a>
 
-      <nav class="nav-menu">
-        <a href="index.html" class="nav-link">Home</a>
+      <nav class="nav-menu"><a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About Us</a>
+        <a href="vision.html" class="nav-link">Our Vision</a>
         <a href="courses.html" class="nav-link">Our Courses</a>
         <a href="careers.html" class="nav-link">Political Careers</a>
-        <a href="vision.html" class="nav-link">Our Vision</a>
-        <a href="founder.html" class="nav-link">Founder</a>
-        <a href="contact.html" class="nav-link">Contact Us</a>
-      </nav>
+        <a href="alumni.html" class="nav-link">Our Alumni</a>
+        <a href="events.html" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link">Contact Us</a></nav>
 
       <div class="nav-cta-group">
         <a href="courses.html" class="btn btn-outline btn-sm">View Courses</a>
@@ -57,11 +56,11 @@
   </header>
 
   <!-- Page Header -->
-  <header class="section-py-sm bg-dark-1" style="border-bottom: 1px solid var(--ice-border);">
+  <header class="section-py-sm bg-dark-1 apply-page-header" style="border-bottom: 1px solid var(--ice-border);">
     <div class="container">
-      <span class="section-tag"><i class="fas fa-graduation-cap"></i> Candidate Registration</span>
-      <h1 style="font-size: clamp(2.4rem, 4vw, 3.4rem); margin-bottom: 14px;">Student <span class="gradient-text">Enrolment Portal</span></h1>
-      <p style="color: var(--ice-muted); font-size: 1.15rem; max-width: 800px;">
+      <span class="section-tag reveal reveal-fade"><i class="fas fa-graduation-cap"></i> Candidate Registration</span>
+      <h1 class="reveal delay-100" style="font-size: clamp(2.4rem, 4vw, 3.4rem); margin-bottom: 14px;">Student <span class="gradient-text">Enrolment Portal</span></h1>
+      <p class="reveal delay-200" style="color: var(--ice-muted); font-size: 1.15rem; max-width: 800px;">
         Complete your registration for our upcoming political leadership, election strategy, or mentorship cohorts.
       </p>
     </div>
@@ -70,7 +69,7 @@
   <main>
     <section class="section-py">
       <div class="container" style="max-width: 860px;">
-        <div class="form-card">
+        <div class="form-card reveal reveal-scale">
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ice-border); padding-bottom: 20px; margin-bottom: 28px;">
             <div>
               <h2 style="font-size: 1.6rem; color: #fff;">Application & Admission Form</h2>
@@ -171,7 +170,7 @@
             </div>
 
             <!-- Live Fee Display Box -->
-            <div style="margin: 32px 0 24px 0; padding: 22px; background: var(--bg-dark-1); border: 1px solid var(--ice-border); border-radius: var(--radius-md);">
+            <div class="apply-fee-card" style="margin: 32px 0 24px 0; padding: 22px; background: var(--bg-dark-1); border: 1px solid var(--ice-border); border-radius: var(--radius-md);">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
                   <span style="font-size: 0.85rem; color: var(--ice-muted); text-transform: uppercase;">Total Course Fee</span>
@@ -236,6 +235,12 @@
       const price = selectEl.value;
       const courseName = selectedOpt.getAttribute('data-name');
       if (nameDisplay) nameDisplay.textContent = courseName;
+      const feeCard = document.querySelector('.apply-fee-card');
+      if (feeCard) {
+        feeCard.classList.remove('fee-updated');
+        void feeCard.offsetWidth;
+        feeCard.classList.add('fee-updated');
+      }
       if (priceDisplay) priceDisplay.textContent = '₹' + Number(price).toLocaleString('en-IN');
     }
 

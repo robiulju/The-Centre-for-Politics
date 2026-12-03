@@ -20,8 +20,10 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home-motion.css">
+  <link rel="stylesheet" href="assets/css/tcp-updates.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- Top Announcement Bar -->
   <aside class="top-bar" aria-label="Announcement & Contact Bar">
@@ -50,15 +52,14 @@
       </a>
 
       <!-- Desktop Menu -->
-      <nav class="nav-menu">
-        <a href="index.html" class="nav-link active">Home</a>
+      <nav class="nav-menu"><a href="index.html" class="nav-link active">Home</a>
         <a href="about.html" class="nav-link">About Us</a>
+        <a href="#our-vision" class="nav-link">Our Vision</a>
         <a href="courses.html" class="nav-link">Our Courses</a>
         <a href="careers.html" class="nav-link">Political Careers</a>
-        <a href="vision.html" class="nav-link">Our Vision</a>
-        <a href="founder.html" class="nav-link">Founder</a>
-        <a href="contact.html" class="nav-link">Contact Us</a>
-      </nav>
+        <a href="#alumni" class="nav-link">Our Alumni</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link">Contact Us</a></nav>
 
       <!-- Nav CTA -->
       <div class="nav-cta-group">
@@ -89,17 +90,14 @@
       </button>
     </div>
 
-    <nav class="mobile-nav-links">
-      <a href="index.html" class="mobile-nav-link active">Home</a>
-      <a href="about.html" class="mobile-nav-link">About Us</a>
-      <a href="courses.html" class="mobile-nav-link">Our Courses</a>
-      <a href="careers.html" class="mobile-nav-link">Political Careers</a>
-      <a href="vision.html" class="mobile-nav-link">Our Vision</a>
-      <a href="founder.html" class="mobile-nav-link">Founder</a>
-      <a href="blog.html" class="mobile-nav-link">Insights & Blog</a>
-      <a href="events.html" class="mobile-nav-link">Events & Batches</a>
-      <a href="contact.html" class="mobile-nav-link">Contact Us</a>
-    </nav>
+    <nav class="mobile-nav-links"><a href="index.html" class="mobile-nav-link active">Home</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="#our-vision" class="mobile-nav-link">Our Vision</a>
+        <a href="courses.html" class="mobile-nav-link">Our Courses</a>
+        <a href="careers.html" class="mobile-nav-link">Political Careers</a>
+        <a href="#alumni" class="mobile-nav-link">Our Alumni</a>
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a></nav>
 
     <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px;">
       <a href="apply.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
@@ -118,14 +116,15 @@
       </div>
 
       <div class="container hero-grid">
-        <div class="hero-content reveal reveal-left">
+        <div class="hero-content hero-intro">
           <div class="hero-tag">
             <span class="pulse-dot"></span>
             <i class="fas fa-landmark"></i>
             <span>India's Leading Political Leadership Institution</span>
           </div>
           <h1 class="hero-title">
-            BUILD YOUR <span class="gradient-text">FUTURE IN POLITICS.</span>
+            <span class="line"><span class="line-inner">BUILD YOUR</span></span>
+            <span class="line"><span class="line-inner"><span class="gradient-text">FUTURE IN POLITICS.</span></span></span>
           </h1>
           <p class="hero-subtitle">
             Professional Political Education. Leadership Development. Strategic Training.
@@ -158,7 +157,7 @@
           </div>
         </div>
 
-        <div class="hero-media-wrapper reveal reveal-right">
+        <div class="hero-media-wrapper hero-media-intro">
           <div class="hero-image-card border-glow">
             <img src="assets/images/hero-national-tricolor.jpg" alt="The Centre for Politics National Emblem and Institutional Vision">
           </div>
@@ -173,9 +172,12 @@
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- INFINITE BRAND MARQUEE RIBBON -->
+
+
     <div class="marquee-ribbon" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-item"><span>We Train Leaders</span><span class="separator"><i class="fas fa-star-of-life"></i></span></div>
@@ -236,6 +238,20 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- OUR VISION -->
+    <section class="section-py tcp-vision-section" id="our-vision">
+      <div class="container tcp-vision-grid reveal">
+        <div class="tcp-vision-copy">
+          <span class="section-tag"><i class="fas fa-eye"></i> Our Vision</span>
+          <h2 class="section-title">A politically aware, skilled and <span class="gradient-text">democratic India</span></h2>
+          <p>We envision an India where people from every background can understand public life, develop the skills to lead, and contribute to stronger democratic institutions.</p>
+          <p>TCP brings political education, practical training and mentorship together to help turn civic commitment into responsible leadership.</p>
+          <a href="vision.html" class="btn btn-primary">Explore our vision <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="tcp-vision-art"><img src="assets/images/hero-national-tricolor.jpg" alt="TCP's vision for political leadership and education"></div>
       </div>
     </section>
 
@@ -404,6 +420,8 @@
         </div>
       </div>
     </section>
+
+    <section class="section-py tcp-extra-programmes"><div class="container"><div class="section-header reveal"><span class="section-tag"><i class="fas fa-layer-group"></i> More ways to grow</span><h2 class="section-title">Specialised training & <span class="gradient-text">political consultancy</span></h2><p class="section-subtitle">Build a focused skill set or bring experienced strategic support to your organisation.</p></div><div class="tcp-promo-grid"><a class="tcp-promo-card reveal" href="courses.html"><img src="assets/images/other_professional_courses.jpeg" alt="Specialised professional courses at TCP"><span><strong>Other Professional Courses</strong><small>Explore focused programmes in communication, campaign management, media and governance.</small><b>Explore courses <i class="fas fa-arrow-right"></i></b></span></a><a class="tcp-promo-card reveal" href="contact.html"><img src="assets/images/consultancy_services.jpeg" alt="Political consultancy services"><span><strong>Political Consultancy</strong><small>Strategy, campaign planning and advisory support for parties, organisations and leaders.</small><b>Discuss your needs <i class="fas fa-arrow-right"></i></b></span></a></div></div></section>
 
     <!-- SECTION 4: WHY TCP? (6 DIFFERENTIATORS) -->
     <section class="section-py bg-dark-1">
@@ -749,34 +767,57 @@
       </div>
     </section>
 
-    <!-- SECTION 9: FOUNDER SPOTLIGHT -->
-    <section class="section-py">
-      <div class="container">
-        <div class="tcp-card profile-grid" style="padding: clamp(24px, 4vw, 48px);">
-          <div style="text-align: center;">
-            <div style="width: 200px; height: 200px; margin: 0 auto 24px auto; border-radius: 50%; overflow: hidden; border: 3px solid var(--aurora-green); box-shadow: 0 0 30px var(--aurora-glow);">
-              <img src="assets/images/tcp-logo-dark.jpg" alt="Founder - The Centre for Politics" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <h3 style="font-size: 1.4rem; margin-bottom: 4px;">Founder & Leadership</h3>
-            <p style="color: var(--aurora-green); font-weight: 600; font-size: 0.9rem;">The Centre for Politics (TCP)</p>
-            <p style="color: var(--ice-muted); font-size: 0.85rem; margin-top: 4px;">Political Scientist & Governance Strategist</p>
+    <!-- WOMEN IN POLITICAL LEADERSHIP -->
+    <section class="section-py bg-dark-1 tcp-women-section" id="women-leadership">
+      <div class="container tcp-women-grid reveal">
+        <div class="tcp-women-art"><img src="assets/images/women_reservation.jpeg" alt="Women leaders and the call for greater representation in Indian democracy"></div>
+        <div class="tcp-women-copy">
+          <span class="section-tag"><i class="fas fa-people-group"></i> Representation & Leadership</span>
+          <h2 class="section-title">33% Women Reservation &#8212; <span class="gradient-text">A historic step</span></h2>
+          <p class="tcp-women-lead">This is your time to lead.</p>
+          <p>For decades, women have shaped India in homes, classrooms, fields, offices and movements. Now is the time to lead from the front in Parliament and State Assemblies.</p>
+          <p>Greater representation means more leadership opportunities and a stronger, more inclusive democracy. TCP prepares aspiring leaders for representation and real impact.</p>
+          <h3>How TCP supports women leaders</h3>
+          <div class="tcp-support-list">
+            <span>Political leadership training</span><span>Election & campaign management</span><span>Public speaking & communication</span><span>Policy, governance & legislative skills</span><span>Mentorship by experienced leaders</span><span>Networking and exposure programmes</span>
           </div>
-
-          <div>
-            <span class="section-tag"><i class="fas fa-feather-alt"></i> Visionary Leadership</span>
-            <h2 style="font-size: 2rem; margin-bottom: 18px;">Built on Practical Exposure & Academic Rigour</h2>
-            <p style="color: var(--ice-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 18px;">
-              The Centre for Politics has been conceptualised as a specialised platform for political education and leadership development, drawing upon practical exposure to India's dynamic political environment and democratic institutions.
-            </p>
-            <p style="color: var(--ice-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 28px;">
-              The Founder brings rich experience in political organisation, leadership development and public affairs, supported by a formal academic background in Political Science. The mission is to establish a credible, institutional pathway that makes political education structured, professional, and accessible to every Indian citizen.
-            </p>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-              <a href="founder.html" class="btn btn-outline">Read Founder Profile</a>
-              <a href="vision.html" class="btn btn-primary">Our Institutional Manifesto</a>
-            </div>
-          </div>
+          <p class="tcp-women-tagline">From campus to constituency, we help young women turn aspirations into political leadership.</p>
+          <a href="apply.html" class="btn btn-primary">Join TCP <i class="fas fa-arrow-right"></i></a>
         </div>
+      </div>
+    </section>
+
+    <!-- ALUMNI -->
+    <section class="section-py tcp-alumni-section" id="alumni">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-user-graduate"></i> Our Alumni</span>
+          <h2 class="section-title">Learning that moves <span class="gradient-text">into public life</span></h2>
+          <p class="section-subtitle">Meet the people, ideas and experiences that make up the TCP learning community.</p>
+        </div>
+        <p class="tcp-profile-note reveal">Illustrative alumni profiles. Replace with verified alumni details before publishing.</p>
+        <div class="tcp-alumni-grid">
+          <article class="tcp-alumni-card reveal"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Illustrative portrait for sample alumna Ananya Sharma" loading="lazy"><div><span>Sample profile - Public policy</span><h3>Ananya Sharma</h3><p>Programme: Political Leadership<br>Focus: Community development and public policy</p></div></article>
+          <article class="tcp-alumni-card reveal"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Illustrative portrait for sample alumnus Arjun Mehta" loading="lazy"><div><span>Sample profile - Campaigns</span><h3>Arjun Mehta</h3><p>Programme: Election Management<br>Focus: Voter outreach and campaign strategy</p></div></article>
+          <article class="tcp-alumni-card reveal"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=80" alt="Illustrative portrait for sample alumna Meera Nair" loading="lazy"><div><span>Sample profile - Communication</span><h3>Meera Nair</h3><p>Programme: Political Communication<br>Focus: Public speaking and civic engagement</p></div></article>
+        </div>
+        <div class="tcp-alumni-cta reveal"><a href="alumni.html" class="btn btn-outline">More about our alumni <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </section>
+
+    <!-- EVENTS & PHOTO GALLERY -->
+    <section class="section-py bg-dark-1 tcp-events-gallery" id="gallery">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag"><i class="fas fa-images"></i> Events & Moments</span><h2 class="section-title">A closer look at <span class="gradient-text">TCP in action</span></h2><p class="section-subtitle">Workshops, conversations and moments from our learning community.</p></div>
+        <div class="gallery-grid tcp-event-grid">
+          <a class="gallery-item reveal" href="images/WhatsApp Image 2026-11-19 at 4.44.32 PM.jpeg" target="_blank"><img src="images/WhatsApp Image 2026-11-19 at 4.44.32 PM.jpeg" alt="TCP event and participants"><div class="gallery-overlay"><h4>Learning together</h4><p>Events & programmes</p></div></a>
+          <a class="gallery-item reveal" href="images/WhatsApp Image 2026-11-19 at 4.44.33 PM.jpeg" target="_blank"><img src="images/WhatsApp Image 2026-11-19 at 4.44.33 PM.jpeg" alt="TCP event gathering"><div class="gallery-overlay"><h4>Building connections</h4><p>Community moments</p></div></a>
+          <a class="gallery-item reveal" href="images/WhatsApp Image 2026-11-19 at 4.44.34 PM.jpeg" target="_blank"><img src="images/WhatsApp Image 2026-11-19 at 4.44.34 PM.jpeg" alt="TCP programme in action"><div class="gallery-overlay"><h4>Ideas into action</h4><p>Training & dialogue</p></div></a>
+          <a class="gallery-item reveal" href="images/WhatsApp Image 2026-11-19 at 4.44.30 PM (1).jpeg" target="_blank"><img src="images/WhatsApp Image 2026-11-19 at 4.44.30 PM (1).jpeg" alt="A moment from a TCP event"><div class="gallery-overlay"><h4>Shared perspectives</h4><p>Events & programmes</p></div></a>
+          <a class="gallery-item reveal" href="images/WhatsApp Image 2026-11-19 at 4.44.33 PM (1).jpeg" target="_blank"><img src="images/WhatsApp Image 2026-11-19 at 4.44.33 PM (1).jpeg" alt="TCP participants at an event"><div class="gallery-overlay"><h4>Public leadership</h4><p>Learning community</p></div></a>
+          <a class="gallery-item reveal" href="images/WhatsApp Image 2026-11-19 at 4.44.34 PM (1).jpeg" target="_blank"><img src="images/WhatsApp Image 2026-11-19 at 4.44.34 PM (1).jpeg" alt="TCP workshop moment"><div class="gallery-overlay"><h4>Learning in practice</h4><p>Training & dialogue</p></div></a>
+        </div>
+        <div class="tcp-alumni-cta reveal"><a href="events.html" class="btn btn-outline">Explore events <i class="fas fa-arrow-right"></i></a></div>
       </div>
     </section>
 
@@ -785,7 +826,7 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag"><i class="fas fa-comment-dots"></i> Student Voices</span>
-          <h2 class="section-title">Endorsed by Future Leaders</h2>
+          <h2 class="section-title">Voices from the Learning Community</h2>
           <p class="section-subtitle">
             Hear from participants, campaign managers and political science scholars who trained with TCP.
           </p>
@@ -1003,7 +1044,7 @@
             <a href="courses.html">Flagship Courses</a>
             <a href="careers.html">Political Careers</a>
             <a href="vision.html">Our Vision & Mission</a>
-            <a href="founder.html">Founder & Leadership</a>
+            <a href="alumni.html">Our Alumni</a>
             <a href="contact.html">Contact Us</a>
           </div>
         </div>
@@ -1017,7 +1058,7 @@
             <a href="course-political-mentorship.html">Political Mentorship (₹1L)</a>
             <a href="course-geopolitics.html">Advanced Geopolitics (₹5L)</a>
             <a href="apply.html">Student Enrolment Portal</a>
-            <a href="blog.html">Articles & Policy Insights</a>
+            <a href="events.html">Events & Gallery</a>
             <a href="events.html">Upcoming Batches 2026</a>
           </div>
         </div>
@@ -1164,5 +1205,6 @@
 
   <!-- Scripts -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/home-motion.js"></script>
 </body>
 </html>

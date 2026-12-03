@@ -1714,6 +1714,24 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 1;
 }
 
+/* Slow, broad color wash gives the home hero a little more depth behind the orbs. */
+.hero-aurora-bg::after {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(ellipse at 28% 44%, rgba(0, 245, 155, 0.075), transparent 36%),
+    radial-gradient(ellipse at 72% 58%, rgba(2, 132, 199, 0.07), transparent 42%);
+  opacity: 0.72;
+  animation: aurora-wash 26s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes aurora-wash {
+  0% { transform: translate3d(-2%, -1%, 0) scale(0.98); opacity: 0.52; }
+  100% { transform: translate3d(2%, 1.5%, 0) scale(1.04); opacity: 0.82; }
+}
+
 .aurora-orb {
   position: absolute;
   border-radius: 50%;
@@ -2266,3 +2284,94 @@ h1, h2, h3, h4, h5, h6 {
     height: 260px;
   }
 }
+
+/* Application page motion: calm, focused, and fully reduced-motion aware. */
+.apply-page-header {
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(ellipse at 82% 0%, rgba(0, 245, 155, 0.08), transparent 42%);
+}
+
+.apply-page .form-card {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.apply-page .form-card:hover {
+  border-color: rgba(0, 245, 155, 0.24);
+  box-shadow: var(--shadow-md), 0 0 32px rgba(0, 245, 155, 0.06);
+}
+
+.apply-page .form-label {
+  transition: color 0.2s ease, transform 0.2s ease;
+  transform-origin: left center;
+}
+
+.apply-page .form-group:focus-within .form-label {
+  color: var(--aurora-green);
+  transform: translateX(2px);
+}
+
+.apply-page .form-control {
+  transform: translateZ(0);
+}
+
+.apply-page .form-control:focus {
+  transform: translateY(-1px);
+}
+
+.apply-fee-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.apply-fee-card.fee-updated {
+  animation: apply-fee-update 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes apply-fee-update {
+  0% { border-color: var(--ice-border); box-shadow: 0 0 0 rgba(0, 245, 155, 0); }
+  40% { border-color: var(--aurora-green); box-shadow: 0 0 24px rgba(0, 245, 155, 0.2); }
+  100% { border-color: var(--ice-border); box-shadow: 0 0 0 rgba(0, 245, 155, 0); }
+}
+
+
+/* Header fit: preserve complete labels on laptops and the full brand on phones. */
+.nav-menu{flex:0 0 auto;gap:clamp(10px,1vw,16px)}
+.nav-link{white-space:nowrap;flex:0 0 auto;font-size:clamp(.78rem,.85vw,.91rem)}
+.brand-logo{flex:0 1 240px;min-width:0}
+.brand-text{flex:1 1 auto}
+.brand-name{white-space:nowrap}
+@media(max-width:1350px){
+  .nav-menu{display:none!important}
+  .mobile-toggle{display:flex!important}
+  .navbar{height:72px}
+}
+@media(max-width:768px){
+  .navbar{gap:8px}
+  .brand-logo{flex:1 1 auto;max-width:calc(100% - 58px)}
+  .brand-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.06;font-size:clamp(.84rem,4.5vw,1.05rem)}
+  .brand-tagline{display:none}
+  .nav-cta-group{gap:8px}
+}
+@media(max-width:480px){
+  .nav-cta-group>.btn{display:none}
+  .navbar{height:66px}
+  .brand-logo img{height:38px;width:38px}
+  .brand-logo{gap:8px;max-width:calc(100% - 54px)}
+  .brand-name{font-size:clamp(.8rem,4.4vw,.96rem);letter-spacing:-.35px}
+  .mobile-toggle{width:42px;height:42px;flex:0 0 42px}
+  .section-py-sm h1,.bg-dark-1 h1{font-size:clamp(1.9rem,8vw,2.6rem)!important;line-height:1.12;overflow-wrap:anywhere;text-wrap:balance}
+}
+
+
+/* Final desktop header layout: full wordmark and single-line tabs. */
+@media(min-width:1351px){
+  .navbar{height:auto;min-height:80px;padding-block:8px;gap:18px}
+  .navbar>.brand-logo{flex:0 0 320px;max-width:320px}
+  .navbar>.brand-logo .brand-name{overflow:visible;text-overflow:clip;font-size:1.12rem}
+}
+@media(max-width:1350px){
+  .navbar>.brand-logo{flex:1 1 auto;max-width:calc(100% - 190px)}
+  .navbar>.brand-logo .brand-name{overflow:visible;text-overflow:clip}
+}
+@media(max-width:768px){.navbar>.brand-logo{max-width:calc(100% - 58px)}}
+@media(max-width:480px){.navbar>.brand-logo{max-width:calc(100% - 54px)}}
