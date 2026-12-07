@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initMobileMenu();
   initStickyHeader();
   initBackToTop();
@@ -17,6 +18,26 @@ document.addEventListener('DOMContentLoaded', () => {
   initAnimatedCounters();
   initHeroTilt();
 });
+
+/* Persistent light and dark theme */
+function initThemeToggle() {
+  const button = document.querySelector('.theme-toggle');
+  const savedTheme = localStorage.getItem('tcp-theme');
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    if (!button) return;
+    const light = theme === 'light';
+    button.innerHTML = `<i class="fas fa-${light ? 'moon' : 'sun'}" aria-hidden="true"></i>`;
+    button.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
+    button.title = `Switch to ${light ? 'dark' : 'light'} theme`;
+  };
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+  button?.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('tcp-theme', nextTheme);
+    applyTheme(nextTheme);
+  });
+}
 
 /* -------------------------------------------------------------
  * 1. Mobile Menu Drawer
