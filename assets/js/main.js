@@ -422,14 +422,30 @@ function initCardSpotlight() {
  * Viewport Scroll Reveal System
  */
 function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal');
+  const revealElements = Array.from(document.querySelectorAll('.reveal'));
   if (!revealElements.length) return;
+
+  const revealIfVisible = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    for (let i = revealElements.length - 1; i >= 0; i--) {
+      const el = revealElements[i];
+      if (el.classList.contains('revealed')) {
+        revealElements.splice(i, 1);
+        continue;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 60) {
+        el.classList.add('revealed');
+        revealElements.splice(i, 1);
+      }
+    }
+  };
 
   // Options for intersection observer
   const observerOptions = {
     root: null,
-    rootMargin: '0px 0px -60px 0px',
-    threshold: 0.12
+    rootMargin: '60px 0px 60px 0px',
+    threshold: 0.01
   };
 
   const observer = new IntersectionObserver((entries, obs) => {
@@ -442,6 +458,8 @@ function initScrollReveal() {
   }, observerOptions);
 
   revealElements.forEach(el => observer.observe(el));
+  revealIfVisible();
+  window.addEventListener('scroll', revealIfVisible, { passive: true });
 }
 
 /**

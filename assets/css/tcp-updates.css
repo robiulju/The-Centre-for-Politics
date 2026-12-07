@@ -66,9 +66,23 @@ html[data-theme="light"] .tcp-women-copy h3,html[data-theme="light"] .tcp-women-
 @media(max-width:480px){.women-reservation-badge{top:8px;right:8px;border-radius:10px;padding:9px 12px;font-size:.76rem}.theme-toggle{width:40px;height:40px;flex-basis:40px}}
 .tcp-facility-highlights,.tcp-event-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .tcp-facility-highlights article,.tcp-event-highlights article{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid var(--ice-border);border-radius:var(--radius-md);background:var(--bg-card)}
+.tcp-facility-highlights article,.tcp-event-highlights article{display:block;padding:0;overflow:hidden}
+.tcp-facility-highlights article>img,.tcp-event-highlights article>img{width:100%;height:170px;object-fit:cover}
+.tcp-facility-highlights article>div,.tcp-event-highlights article>div{padding:18px 20px 20px}
 .tcp-facility-highlights article>i{color:var(--aurora-green);font-size:1.35rem;margin-top:3px}.tcp-facility-highlights h3,.tcp-event-highlights h3{font:700 1rem var(--font-heading);margin-bottom:7px}.tcp-facility-highlights p,.tcp-event-highlights p{color:var(--ice-muted);font-size:.85rem;line-height:1.65}
-.tcp-event-highlights article{display:block}.tcp-event-highlights article>span{display:inline-block;margin-bottom:9px;color:var(--aurora-green);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tcp-event-highlights article>span{display:inline-block;margin-bottom:9px;color:var(--aurora-green);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.tcp-facility-highlights,.tcp-event-highlights{grid-template-columns:1fr}}
 .nav-cta-group>.btn{order:1}.nav-cta-group>.theme-toggle{order:2}.nav-cta-group>.mobile-toggle{order:3}
 .top-bar-left .top-bar-item{white-space:normal;line-height:1.45}
 html[data-theme="light"] [style*="color: #fff"],html[data-theme="light"] [style*="color:#fff"]{color:var(--ice-white-pure)!important}
+/* Keep the two image galleries visible and compact with tight vertical rhythm. */
+.tcp-infrastructure-section,.tcp-events-gallery{padding-block:48px}
+.tcp-infrastructure-section .section-header,.tcp-events-gallery .section-header{margin-bottom:24px}
+.tcp-infrastructure-section .gallery-grid,.tcp-events-gallery .gallery-grid{gap:16px}
+.tcp-events-gallery .tcp-event-grid{margin-top:18px}
+.tcp-facility-highlights,.tcp-event-highlights{margin-top:18px}
+.tcp-events-gallery .tcp-alumni-cta{margin-top:22px}
+.tcp-infrastructure-section .gallery-item.reveal,.tcp-events-gallery .gallery-item.reveal{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+.tcp-infrastructure-section .gallery-item.reveal img,.tcp-events-gallery .gallery-item.reveal img{transform:scale(1)}
+.tcp-infrastructure-section .gallery-item.reveal:hover img,.tcp-events-gallery .gallery-item.reveal:hover img{transform:scale(1.07)}
+.tcp-infrastructure-section .gallery-item .gallery-overlay h4,.tcp-infrastructure-section .gallery-item .gallery-overlay p,.tcp-events-gallery .gallery-item .gallery-overlay h4,.tcp-events-gallery .gallery-item .gallery-overlay p{opacity:1!important;transform:none!important}
