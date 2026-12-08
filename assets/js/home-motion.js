@@ -63,7 +63,7 @@
    * ----------------------------------------------------------- */
   function initGridStagger() {
     const grids = document.querySelectorAll(
-      '.courses-grid, .features-grid, .domains-grid, .careers-grid, .audience-grid, .gallery-grid, .testimonials-grid, .contact-card-list'
+      '.courses-grid, .features-grid, .domains-grid, .careers-grid, .career-pillars-grid, .audience-grid, .tcp-alumni-grid, .gallery-grid, .testimonials-grid, .contact-card-list'
     );
     grids.forEach((grid) => {
       const items = Array.from(grid.children).filter((c) => c.classList.contains('reveal'));
@@ -291,7 +291,7 @@
    * 3D tilt on course & testimonial cards.
    * ----------------------------------------------------------- */
   function initCardTilt() {
-    const cards = document.querySelectorAll('.course-card, .testimonial-card');
+    const cards = document.querySelectorAll('.course-card, .testimonial-card, .tcp-alumni-card, .career-pillar-card');
     cards.forEach((card) => {
       const lift = card.classList.contains('course-card') ? -8 : -6;
       card.addEventListener('mousemove', (e) => {
