@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCursorGlow();
   initCardSpotlight();
   initScrollReveal();
+  initPageGridStagger();
   initAnimatedCounters();
   initHeroTilt();
 });
@@ -400,7 +401,7 @@ function initCursorGlow() {
  * Card Spotlight Effect (Mouse Follow Radial Glow)
  */
 function initCardSpotlight() {
-  const cards = document.querySelectorAll('.card-spotlight, .tcp-card, .course-card, .feature-box, .domain-card, .career-path-card');
+  const cards = document.querySelectorAll('.card-spotlight, .tcp-card, .course-card, .feature-box, .domain-card, .career-path-card, .career-pillar-card, .tcp-alumni-card');
   if (!cards.length) return;
 
   cards.forEach(card => {
@@ -460,6 +461,26 @@ function initScrollReveal() {
   revealElements.forEach(el => observer.observe(el));
   revealIfVisible();
   window.addEventListener('scroll', revealIfVisible, { passive: true });
+}
+
+/**
+ * Staggered Grid Reveal Delays (all pages)
+ */
+function initPageGridStagger() {
+  const grids = document.querySelectorAll(
+    '.courses-grid, .features-grid, .domains-grid, .career-pillars-grid, .audience-grid, .tcp-alumni-grid, .testimonials-grid, .news-grid'
+  );
+  grids.forEach(grid => {
+    const items = Array.from(grid.children).filter(el => el.classList.contains('reveal'));
+    if (!items.length) return;
+    const firstTop = items[0].offsetTop;
+    const cols = Math.max(1, items.filter(el => el.offsetTop === firstTop).length);
+    items.forEach((el, idx) => {
+      if (!el.style.transitionDelay) {
+        el.style.transitionDelay = `${(idx % cols) * 90}ms`;
+      }
+    });
+  });
 }
 
 /**

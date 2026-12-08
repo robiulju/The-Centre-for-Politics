@@ -1219,10 +1219,21 @@ h1, h2, h3, h4, h5, h6 {
   transition: var(--transition);
 }
 
+.form-control::placeholder {
+  color: var(--ice-muted);
+  opacity: 0.85;
+}
+
 .form-control:focus {
   border-color: var(--aurora-green);
   box-shadow: 0 0 14px var(--aurora-glow);
-  background: #090e15;
+  background: var(--bg-dark-2);
+  color: var(--ice-white-pure);
+}
+
+select.form-control option {
+  background-color: var(--bg-dark-1);
+  color: var(--ice-white-pure);
 }
 
 .form-row {
